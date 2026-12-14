@@ -4,12 +4,12 @@ local go = '1.25';
 local version = '0.6.25';
 local nginx = '1.30.7-alpine3.24';
 local debian = 'bookworm-slim';
-local platform = '25.09';
+local platform = '26.12.01';
 local selenium = '4.35.0-20250828';
 local store_publisher = 'stable-346';
 local python = '3.12-slim-bookworm';
-local distro_default = 'bookworm';
-local distros = ['bookworm'];
+local distro_default = 'trixie';
+local distros = ['trixie', 'bookworm'];
 
 local build(arch, test_ui, dind, kepubify_arch) = [
   {
@@ -50,7 +50,7 @@ local build(arch, test_ui, dind, kepubify_arch) = [
       },
       {
         name: 'nginx test',
-        image: 'syncloud/platform-' + distro_default + '-' + arch + ':' + platform,
+        image: 'syncloud/platform-' + distro_default + ':' + platform,
         commands: [
           './nginx/test.sh',
         ],
@@ -65,18 +65,11 @@ local build(arch, test_ui, dind, kepubify_arch) = [
       },
  {
         name: 'calibre test',
-        image: 'syncloud/platform-' + distro_default + '-' + arch + ':' + platform,
+        image: 'syncloud/platform-' + distro_default + ':' + platform,
         commands: [
           './calibre/test.sh',
         ],
       },
- {
-             name: 'calibre test buster',
-             image: 'syncloud/platform-buster-' + arch + ':25.02',
-             commands: [
-               './calibre/test.sh',
-             ],
-           },
       {
         name: 'cli',
         image: 'golang:' + go,
@@ -239,7 +232,7 @@ local build(arch, test_ui, dind, kepubify_arch) = [
     ] + [
       {
         name: name + '.' + distro + '.com',
-        image: 'syncloud/platform-' + distro + '-' + arch + ':' + platform,
+        image: 'syncloud/platform-' + distro + ':' + platform,
         privileged: true,
         volumes: [
           {
